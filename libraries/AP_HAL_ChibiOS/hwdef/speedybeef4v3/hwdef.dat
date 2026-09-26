@@ -154,6 +154,11 @@ ROMFS_WILDCARD libraries/AP_OSD/fonts/font*.bin
 
 # minimal drivers to reduce flash usage
 include ../include/minimize_fpv_osd.inc
+
+# Local patch: minimize_fpv_osd.inc turns off every GPS backend except NMEA.
+# Re-enable the MAVLink GPS driver (GPS1_TYPE=14, MAVLink GPS_INPUT) so a
+# companion computer can feed a fix to the FC over MAVLink.
+define AP_GPS_MAV_ENABLED 1
 include ../include/no_bootloader_DFU.inc
 undef AP_BATTERY_SYNTHETIC_CURRENT_ENABLED
 define AP_BATTERY_SYNTHETIC_CURRENT_ENABLED 0
